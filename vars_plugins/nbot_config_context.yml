@@ -1,0 +1,44 @@
+---
+# nbot_config_context.yml - Plugin Configuration File
+#
+# This file contains default settings for the nbot_config_context vars plugin.
+# Place this file in:
+#   - vars_plugins/ directory
+#   - Project root
+#   - /runner/project/ (AAP)
+#
+# Credentials (api_endpoint, token) should be set via environment variables:
+#   - NAUTOBOT_URL: Nautobot API URL
+#   - NAUTOBOT_TOKEN: Nautobot API Token
+#
+# Runtime options - can be overridden by AAP Extra Variables
+nautobot_environment: prod
+config_context_names:
+  - radius
+  - ntp
+
+# SSL certificate validation
+validate_certs: false
+
+# API timeout in seconds
+timeout: 30
+
+# Flatten config context data to host level vars
+# true: variables available directly (e.g., {{ radius_servers }})
+# false: nested under config_context (e.g., {{ config_context.radius_servers }})
+flatten: true
+
+# Merge strategy for multiple config contexts
+# deep: recursively merge nested dictionaries
+# shallow: simple update (later values override)
+merge_strategy: deep
+
+# When to run the plugin
+# inventory: run during inventory parsing
+# task: run during task execution
+# all: run at both stages
+stage: inventory
+
+# In-memory caching
+cache_enabled: true
+cache_timeout: 3600

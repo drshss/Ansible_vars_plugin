@@ -1,0 +1,29 @@
+---
+# Test playbook for nb_config_context vars plugin
+- name: Test NetBox Config Context Vars Plugin
+  hosts: all
+  gather_facts: false
+  
+  tasks:
+    - name: Display all variables from vars plugin
+      ansible.builtin.debug:
+        msg: |
+          === Variables loaded by vars plugin ===
+          Environment: {{ environment | default('NOT SET') }}
+          Config Context Names: {{ config_context_names | default('NOT SET') }}
+          Flatten: {{ flatten | default('NOT SET') }}
+          
+          === Config Context Data ===
+          {{ config_context | default('No config_context variable found') | to_nice_yaml }}
+
+    - name: Show specific variables (if loaded)
+      ansible.builtin.debug:
+        var: item
+      loop:
+        - environment
+        - config_context_names
+        - radius_servers
+        - ntp_servers
+      when: lookup('ansible.builtin.vars', item, default='__undefined__') != '__undefined__'
+      loop_control:
+        label: "{{ item }}"
